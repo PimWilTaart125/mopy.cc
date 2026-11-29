@@ -4,8 +4,6 @@ const b64=v=>{const a=typeof v==="string"?new TextEncoder().encode(v):v;let s=""
 const un64=v=>{const s=atob(v.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-v.length%4)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))};
 async function key(secret,usage){return crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,usage)}
 async function session(secret){const p=b64(JSON.stringify({exp:Math.floor(Date.now()/1000)+TTL}));return p+"."+b64(await crypto.subtle.sign("HMAC",await key(secret,["sign"]),new TextEncoder().encode(p)))}
-async function authorized(req,secret){if(!secret)return false;const c=req.headers.get("Cookie")||"",t=c.split(";").map(x=>x.trim()).find(x=>x.startsWith(WORKER_COOKIE+"="));}
-const WORKER_COOKIE=COOKIE;
 async function isAdmin(req,secret){const c=req.headers.get("Cookie")||"",t=c.split(";").map(x=>x.trim()).find(x=>x.startsWith(COOKIE+"="))?.slice(COOKIE.length+1);if(!t||!secret)return false;try{const [p,s]=t.split(".");const ok=await crypto.subtle.verify("HMAC",await key(secret,["verify"]),un64(s),new TextEncoder().encode(p));return ok&&JSON.parse(new TextDecoder().decode(un64(p))).exp>Date.now()/1000}catch{return false}}
 const cookie=(v,age=TTL)=>COOKIE+"="+v+"; Path=/api/work; HttpOnly; Secure; SameSite=Strict; Max-Age="+age;
 const sameOrigin=req=>!req.headers.get("Origin")||req.headers.get("Origin")===new URL(req.url).origin;
