@@ -1,0 +1,12 @@
+name = "mopy-work-api"
+main = "index.js"
+compatibility_date = "2026-11-29"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mopy-work"
+database_id = "VUL_HIER_JE_D1_DATABASE_ID_IN"
+
+[[routes]]
+pattern = "mopy.cc/api/work/*"
+zone_name = "mopy.cc"
