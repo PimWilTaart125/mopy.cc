@@ -1,6 +1,6 @@
 const COOKIE="mopy_work_session", TTL=43200, CATEGORIES=["ui-design","scripting","qa-testing","team-leading"];
 const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
-const b64=v=>{const a=typeof v==="string"?new TextEncoder().encode(v):v;let s="";a.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_")};
+const b64=v=>{const a=typeof v==="string"?new TextEncoder().encode(v):new Uint8Array(v);let s="";a.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_")};
 const un64=v=>{const s=atob(v.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-v.length%4)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))};
 async function key(secret,usage){return crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,usage)}
 async function session(secret){const p=b64(JSON.stringify({exp:Math.floor(Date.now()/1000)+TTL}));return p+"."+b64(await crypto.subtle.sign("HMAC",await key(secret,["sign"]),new TextEncoder().encode(p)))}
