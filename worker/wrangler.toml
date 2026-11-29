@@ -8,5 +8,5 @@ database_name = "mopy-work"
 database_id = "VUL_HIER_JE_D1_DATABASE_ID_IN"
 
 [[routes]]
-pattern = "mopy.cc/api/work/*"
+pattern = "mopy.cc/api/work*"
 zone_name = "mopy.cc"
