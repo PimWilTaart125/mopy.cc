@@ -92,7 +92,7 @@ const CONFIG = {
     title: "Got a game to build?",
     text: "Open to UI, scripting and QA roles. Replies come fast.",
     links: [
-      { n: "Email", v: "mohaimenpygerian@gmail.com", u: "mailto:mohaimenpygerian@gmail.com" },
+      { n: "Email", v: "contact@mopy.cc", u: "mailto:mohaimenpygerian@gmail.com" },
       { n: "GitHub", v: "mopy-dev", u: "https://github.com/mopy-dev" },
       { n: "Portfolio", v: "mopy.netlify.app", u: "https://mopy.netlify.app" },
       { n: "Discord", v: "mopy_ugc", u: "https://discord.com/channels/@me/1391076749760270499" }
