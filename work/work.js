@@ -1,11 +1,1 @@
-(() => {
-  const progress = document.getElementById('prog');
-  const update = () => {
-    if (!progress) return;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
-  };
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-})();
+(()=>{const progress=document.getElementById("prog");const update=()=>{if(!progress)return;const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+"%"};update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);const grid=document.querySelector("[data-project-grid]");if(!grid)return;const category=grid.dataset.category,empty=document.querySelector("[data-project-empty]");const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const safe=v=>{try{const u=new URL(v);return["http:","https:"].includes(u.protocol)?u.href:""}catch{return""}};const labels={"ui-design":"UI Design",scripting:"Scripting","qa-testing":"QA Testing","team-leading":"Team Leading"};fetch("/api/work?category="+encodeURIComponent(category)).then(r=>{if(!r.ok)throw Error();return r.json()}).then(({projects=[]})=>{if(!projects.length)return;grid.innerHTML=projects.map(p=>{const img=safe(p.image_url),video=safe(p.video_url),link=safe(p.project_url),media=img?'<img class="project-image" src="'+esc(img)+'" alt="'+esc(p.title)+'" loading="lazy">':video?'<div class="project-video-label">▶ VIDEO AVAILABLE</div>':"";return '<article class="portfolio-project">'+media+'<div class="portfolio-project-body"><div class="portfolio-project-meta"><span>'+esc(labels[p.category]||p.category)+'</span>'+(p.date_label?'<span>'+esc(p.date_label)+'</span>':"")+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p>'+(p.role?'<div class="portfolio-role">'+esc(p.role)+'</div>':"")+'<div class="portfolio-project-links">'+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">VIEW PROJECT ↗</a>':"")+(video?'<a href="'+esc(video)+'" target="_blank" rel="noopener noreferrer">WATCH VIDEO ↗</a>':"")+'</div></div></article>'}).join("");if(empty)empty.hidden=true}).catch(()=>{if(empty){const p=empty.querySelector("p");if(p)p.textContent="Projects konden momenteel niet geladen worden. Probeer later opnieuw."}})})();
