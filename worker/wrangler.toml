@@ -5,7 +5,7 @@ compatibility_date = "2026-11-29"
 [[d1_databases]]
 binding = "DB"
 database_name = "mopy-work"
-database_id = "VUL_HIER_JE_D1_DATABASE_ID_IN"
+database_id = "416d552e-3e8a-4868-9e97-003827462886"
 
 [[routes]]
 pattern = "mopy.cc/api/work*"
